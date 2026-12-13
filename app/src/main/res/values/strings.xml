@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="saudacao">Olá!</string>
+    <string name="saudacao_nome">Olá, %1$s!</string>
+    <string name="digite_cidade">Digite sua cidade</string>
+    <string name="enviar_cidade">Enviar cidade</string>
+    <string name="digite_cor">Digite sua cor favorita</string>
+    <string name="enviar_cor">Enviar cor</string>
+    <string name="erro_cor">Digite sua cor favorita</string>
+</resources>
