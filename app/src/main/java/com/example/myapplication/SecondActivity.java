@@ -1,6 +1,5 @@
 package com.example.myapplication;
 
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -26,11 +25,9 @@ public class SecondActivity extends AppCompatActivity {
         buttonEnviarCidade = findViewById(R.id.buttonEnviarCidade);
 
         String nomeRecebido = getIntent().getStringExtra("nome");
-
         textoSaudacao.setText("Olá, " + nomeRecebido + "!");
 
         buttonEnviarCidade.setOnClickListener(v -> {
-
             String cidadeDigitada = cidade.getText().toString().trim();
 
             if (cidadeDigitada.isEmpty()) {
@@ -38,10 +35,10 @@ public class SecondActivity extends AppCompatActivity {
                 return;
             }
 
-            Intent intent = new Intent(SecondActivity.this, MainActivity.class);
-            intent.putExtra("cidade", cidadeDigitada);
-
-            startActivity(intent);
+            Intent resultado = new Intent();
+            resultado.putExtra("cidade", cidadeDigitada);
+            setResult(RESULT_OK, resultado);
+            finish();
         });
     }
 }

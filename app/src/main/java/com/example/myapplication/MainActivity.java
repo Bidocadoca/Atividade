@@ -1,4 +1,5 @@
 package com.example.myapplication;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -13,9 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity {
 
     private EditText nome;
-    private Button buttonCidade, buttonCor;
+    private Button buttonCidade, buttonCor, buttonSalvar;
     private TextView pendenteCidade, pendenteCor;
 
+    private String cidadeSelecionada, corSelecionada;
+
+    private ActivityResultLauncher<Intent> launcherCidade;
     private ActivityResultLauncher<Intent> launcherCor;
 
     @Override
@@ -26,37 +30,33 @@ public class MainActivity extends AppCompatActivity {
         nome = findViewById(R.id.nome);
         buttonCidade = findViewById(R.id.buttonCidade);
         buttonCor = findViewById(R.id.buttonCor);
+        buttonSalvar = findViewById(R.id.buttonSalvar);
         pendenteCidade = findViewById(R.id.pendenteCidade);
         pendenteCor = findViewById(R.id.pendenteCor);
 
-
-        launcherCor = registerForActivityResult(
+        launcherCidade = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 resultado -> {
-
                     if (resultado.getResultCode() == RESULT_OK
                             && resultado.getData() != null) {
-
-                        String cor = resultado.getData().getStringExtra("cor");
-                        pendenteCor.setText("Cor escolhida: " + cor);
-
-                    } else if (resultado.getResultCode() == RESULT_CANCELED) {
-
-                        pendenteCor.setText("Nenhuma cor escolhida");
+                        cidadeSelecionada = resultado.getData().getStringExtra("cidade");
+                        pendenteCidade.setText("Cidade escolhida: " + cidadeSelecionada);
                     }
                 }
         );
 
-
-        String cidadeRecebida = getIntent().getStringExtra("cidade");
-
-        if (cidadeRecebida != null) {
-            pendenteCidade.setText("Cidade escolhida: " + cidadeRecebida);
-        }
-
+        launcherCor = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                resultado -> {
+                    if (resultado.getResultCode() == RESULT_OK
+                            && resultado.getData() != null) {
+                        corSelecionada = resultado.getData().getStringExtra("cor");
+                        pendenteCor.setText("Cor escolhida: " + corSelecionada);
+                    }
+                }
+        );
 
         buttonCidade.setOnClickListener(v -> {
-
             String nomeDigitado = nome.getText().toString().trim();
 
             if (nomeDigitado.isEmpty()) {
@@ -64,13 +64,12 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+            Intent intent = new Intent(this, SecondActivity.class);
             intent.putExtra("nome", nomeDigitado);
-            startActivity(intent);
+            launcherCidade.launch(intent);
         });
 
         buttonCor.setOnClickListener(v -> {
-
             String nomeDigitado = nome.getText().toString().trim();
 
             if (nomeDigitado.isEmpty()) {
@@ -78,9 +77,31 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            Intent intent = new Intent(MainActivity.this, ThirdActivity.class);
+            Intent intent = new Intent(this, ThirdActivity.class);
             intent.putExtra("nome", nomeDigitado);
             launcherCor.launch(intent);
+        });
+
+        buttonSalvar.setOnClickListener(v -> {
+            String nomeDigitado = nome.getText().toString().trim();
+
+            if (nomeDigitado.isEmpty() || cidadeSelecionada == null || corSelecionada == null) {
+                Toast.makeText(this, "Preencha todos os campos!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Registro registro = new Registro(nomeDigitado, cidadeSelecionada, corSelecionada);
+            RegistroDAO dao = new RegistroDAO(this);
+            dao.adicionar(registro);
+
+            Toast.makeText(this, "Registro salvo!", Toast.LENGTH_SHORT).show();
+        });
+
+        Button buttonHistorico = findViewById(R.id.buttonHistorico);
+
+        buttonHistorico.setOnClickListener(v -> {
+            Intent intent = new Intent(this, HistoricoActivity.class);
+            startActivity(intent);
         });
     }
 }

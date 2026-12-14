@@ -62,5 +62,18 @@
         android:text="Nenhuma cor recebida"
         android:textSize="16sp"
         android:padding="8dp" />
+    <Button
+        android:id="@+id/buttonSalvar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salvar no histórico"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/buttonHistorico"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ver histórico"
+        android:layout_marginTop="24dp" />
 
 </LinearLayout>
